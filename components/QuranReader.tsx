@@ -178,68 +178,35 @@ export default function QuranReader() {
   const currentVerseName = verses[currentVerse - 1];
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8 py-6">
+    <div className="min-h-screen lg:h-screen flex flex-col bg-background lg:overflow-hidden">
+      {/* Header */}
+      <div className="text-center py-4 border-b border-border shrink-0 bg-card">
+        <div className="max-w-7xl mx-auto px-4">
           <h1
-            className="text-5xl md:text-6xl font-bold text-foreground mb-2"
+            className="text-3xl md:text-4xl font-bold text-foreground mb-1"
             dir="rtl"
           >
             القرآن الكريم
           </h1>
-          <p className="text-muted-foreground text-lg">
-            The Holy Quran - Read and Listen
-          </p>
+          <p className="text-muted-foreground text-sm">The Holy Quran</p>
+        </div>
+      </div>
+
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 lg:min-h-0 max-w-[1600px] mx-auto w-full">
+        {/* Left Sidebar - Surah List */}
+        <div className="lg:col-span-3 h-96 lg:h-full overflow-hidden">
+          <SurahSelector
+            surahs={surahs}
+            selectedSurah={selectedSurah}
+            onSelectSurah={setSelectedSurah}
+          />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Sidebar - Surah List */}
-          <div className="lg:col-span-1">
-            <SurahSelector
-              surahs={surahs}
-              selectedSurah={selectedSurah}
-              onSelectSurah={setSelectedSurah}
-            />
-          </div>
-
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Reciter & Translation Selector */}
-            <Card className="bg-card border border-border p-6">
-              <div className="space-y-4">
-                <ReciterSelector
-                  reciters={reciters}
-                  selectedReciter={selectedReciter}
-                  onSelectReciter={setSelectedReciter}
-                />
-
-                <div className="flex gap-2">
-                  <Button
-                    variant={
-                      translationLanguage === "english" ? "default" : "outline"
-                    }
-                    onClick={() => setTranslationLanguage("english")}
-                    className="flex-1"
-                  >
-                    English
-                  </Button>
-                  <Button
-                    variant={
-                      translationLanguage === "bengali" ? "default" : "outline"
-                    }
-                    onClick={() => setTranslationLanguage("bengali")}
-                    className="flex-1"
-                  >
-                    Bengali
-                  </Button>
-                </div>
-              </div>
-            </Card>
-
-            {/* Verse Display */}
-            {currentVerseName && (
-              <>
+        {/* Center Content - Verse Display & Navigation */}
+        <div className="lg:col-span-6 min-h-[50vh] lg:h-full flex flex-col gap-4 overflow-hidden">
+          {currentVerseName ? (
+            <>
+              <div className="flex-1 overflow-y-auto">
                 <VerseDisplay
                   verse={currentVerseName}
                   translation={
@@ -256,54 +223,95 @@ export default function QuranReader() {
                       ?.englishName || ""
                   }
                 />
+              </div>
 
-                {/* Audio Player */}
-                <AudioPlayer
-                  surahNumber={selectedSurah}
-                  verseNumber={currentVerse}
-                  reciterId={selectedReciter}
-                  isPlaying={isPlaying}
-                  onPlayToggle={setIsPlaying}
-                />
+              {/* Navigation */}
+              <Card className="bg-card border border-border p-3 shrink-0">
+                <div className="flex gap-4 justify-between items-center">
+                  <Button
+                    onClick={handlePreviousVerse}
+                    disabled={currentVerse <= 1}
+                    variant="outline"
+                    size="default"
+                    className="flex-1 bg-transparent"
+                  >
+                    <ChevronLeft className="w-4 h-4 mr-2" />
+                    Previous
+                  </Button>
 
-                {/* Navigation */}
-                <Card className="bg-card border border-border p-4">
-                  <div className="flex gap-4 justify-between items-center">
-                    <Button
-                      onClick={handlePreviousVerse}
-                      disabled={currentVerse <= 1}
-                      variant="outline"
-                      size="lg"
-                      className="flex-1 bg-transparent"
-                    >
-                      <ChevronLeft className="w-4 h-4 mr-2" />
-                      Previous
-                    </Button>
-
-                    <div className="text-center px-4">
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Verse
-                      </p>
-                      <p className="text-2xl font-bold text-primary">
-                        {currentVerse} / {verses.length}
-                      </p>
-                    </div>
-
-                    <Button
-                      onClick={handleNextVerse}
-                      disabled={currentVerse >= verses.length}
-                      variant="default"
-                      size="lg"
-                      className="flex-1"
-                    >
-                      Next
-                      <ChevronRight className="w-4 h-4 ml-2" />
-                    </Button>
+                  <div className="text-center px-4">
+                    <p className="text-xs text-muted-foreground mb-0.5">
+                      Verse
+                    </p>
+                    <p className="text-xl font-bold text-primary">
+                      {currentVerse} / {verses.length}
+                    </p>
                   </div>
-                </Card>
-              </>
-            )}
-          </div>
+
+                  <Button
+                    onClick={handleNextVerse}
+                    disabled={currentVerse >= verses.length}
+                    variant="default"
+                    size="default"
+                    className="flex-1"
+                  >
+                    Next
+                    <ChevronRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </Card>
+            </>
+          ) : (
+            <div className="flex items-center justify-center h-full text-muted-foreground">
+              Select a Surah to start reading
+            </div>
+          )}
+        </div>
+
+        {/* Right Sidebar - Settings & Audio */}
+        <div className="lg:col-span-3 h-auto lg:h-full flex flex-col gap-4 lg:overflow-y-auto">
+          {/* Reciter & Translation Selector */}
+          <Card className="bg-card border border-border p-4">
+            <div className="space-y-4">
+              <ReciterSelector
+                reciters={reciters}
+                selectedReciter={selectedReciter}
+                onSelectReciter={setSelectedReciter}
+              />
+
+              <div className="flex gap-2">
+                <Button
+                  variant={
+                    translationLanguage === "english" ? "default" : "outline"
+                  }
+                  onClick={() => setTranslationLanguage("english")}
+                  className="flex-1"
+                  size="sm"
+                >
+                  English
+                </Button>
+                <Button
+                  variant={
+                    translationLanguage === "bengali" ? "default" : "outline"
+                  }
+                  onClick={() => setTranslationLanguage("bengali")}
+                  className="flex-1"
+                  size="sm"
+                >
+                  Bengali
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* Audio Player */}
+          <AudioPlayer
+            surahNumber={selectedSurah}
+            verseNumber={currentVerse}
+            reciterId={selectedReciter}
+            isPlaying={isPlaying}
+            onPlayToggle={setIsPlaying}
+          />
         </div>
       </div>
     </div>

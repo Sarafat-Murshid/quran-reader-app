@@ -22,7 +22,7 @@ export default function VerseDisplay({
   surahEnglishName 
 }: VerseDisplayProps) {
   return (
-    <Card className="bg-card border border-border p-8">
+    <Card className="bg-card border border-border p-8 min-h-full flex flex-col justify-center">
       {/* Surah Header */}
       <div className="border-b border-border pb-4 mb-6">
         <p className="text-sm text-muted-foreground mb-1">
