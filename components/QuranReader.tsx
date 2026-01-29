@@ -8,6 +8,7 @@ import SurahSelector from "./SurahSelector";
 import VerseDisplay from "./VerseDisplay";
 import ReciterSelector from "./ReciterSelector";
 import AudioPlayer from "./AudioPlayer";
+import { bengaliSurahNames } from "@/lib/bengaliSurahs";
 
 interface Surah {
   number: number;
@@ -201,6 +202,8 @@ export default function QuranReader() {
             surahs={surahs}
             selectedSurah={selectedSurah}
             onSelectSurah={setSelectedSurah}
+            translationLanguage={translationLanguage}
+            bengaliSurahNames={bengaliSurahNames}
           />
         </div>
 
@@ -223,6 +226,15 @@ export default function QuranReader() {
                   surahEnglishName={
                     surahs.find((s) => s.number === selectedSurah)
                       ?.englishName || ""
+                  }
+                  surahTranslatedName={
+                    translationLanguage === "english"
+                      ? surahs.find((s) => s.number === selectedSurah)
+                          ?.translation || ""
+                      : bengaliSurahNames[selectedSurah] ||
+                        surahs.find((s) => s.number === selectedSurah)
+                          ?.translation ||
+                        ""
                   }
                 />
               </div>

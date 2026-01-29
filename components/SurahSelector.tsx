@@ -16,12 +16,16 @@ interface SurahSelectorProps {
   }>;
   selectedSurah: number;
   onSelectSurah: (surah: number) => void;
+  translationLanguage: "english" | "bengali";
+  bengaliSurahNames: Record<number, string>;
 }
 
 export default function SurahSelector({
   surahs,
   selectedSurah,
   onSelectSurah,
+  translationLanguage,
+  bengaliSurahNames,
 }: SurahSelectorProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -61,7 +65,9 @@ export default function SurahSelector({
                     <p className="font-semibold">{surah.englishName}</p>
                     <p className="text-sm opacity-80">{surah.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {surah.translation}
+                      {translationLanguage === "english"
+                        ? surah.translation
+                        : bengaliSurahNames[surah.number] || surah.translation}
                     </p>
                   </div>
                   <span className="text-xs bg-background/30 px-2 py-1 rounded">
