@@ -13,6 +13,7 @@ interface Surah {
   number: number;
   name: string;
   englishName: string;
+  translation: string;
   ayahs: number;
 }
 
@@ -56,8 +57,9 @@ export default function QuranReader() {
         // Map API response to Surah interface
         const formattedSurahs = data.map((item: any, index: number) => ({
           number: index + 1,
-          name: item.surahName,
-          englishName: item.surahNameTranslation,
+          name: item.surahNameArabic,
+          englishName: item.surahName,
+          translation: item.surahNameTranslation,
           ayahs: item.totalAyah,
         }));
         setSurahs(formattedSurahs);
@@ -192,7 +194,7 @@ export default function QuranReader() {
         </div>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 lg:min-h-0 max-w-[1600px] mx-auto w-full">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 lg:min-h-0 max-w-400 mx-auto w-full">
         {/* Left Sidebar - Surah List */}
         <div className="lg:col-span-3 h-96 lg:h-full overflow-hidden">
           <SurahSelector
